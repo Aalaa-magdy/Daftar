@@ -15,8 +15,10 @@ export function isPositiveInteger(value: string | number): boolean {
 export function parseRepeatCount(
   value: string | undefined,
   repeat: 'monthly' | 'one-time',
+  optional = false,
 ): number | undefined {
   if (repeat === 'one-time') return undefined;
+  if (optional && !value?.trim()) return undefined;
 
   const repeatCount = Number(value);
   if (!isPositiveInteger(repeatCount)) {

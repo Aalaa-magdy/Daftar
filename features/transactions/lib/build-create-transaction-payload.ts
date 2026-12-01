@@ -16,7 +16,7 @@ export function buildCreateTransactionPayload(
   const notes = form.note?.trim() || undefined;
   const date = formatApiDate(form.date);
   const repeat = mapFormRepeat(form.repeat);
-  const repeatCount = parseRepeatCount(form.repeatCount, repeat);
+  const repeatCount = parseRepeatCount(form.repeatCount, repeat, true);
 
   if (form.kind === 'expense') {
     if (!form.categoryId) {

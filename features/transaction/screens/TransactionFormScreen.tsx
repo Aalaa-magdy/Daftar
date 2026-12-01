@@ -89,7 +89,7 @@ const TransactionFormScreen = () => {
   const [date, setDate] = useState<Date | null>(() =>
     isEdit ? null : new Date(),
   );
-  const [repeat, setRepeat] = useState('monthly');
+  const [repeat, setRepeat] = useState('oneTime');
   const [repeatCount, setRepeatCount] = useState('');
   const [expenseName, setExpenseName] = useState('');
   const [note, setNote] = useState('');
@@ -158,14 +158,19 @@ const TransactionFormScreen = () => {
     if (kind === 'expense') {
       if (!categoryId) return false;
       if (!isEdit && repeat === 'monthly') {
-        return hasValidRepeatCount && Boolean(expenseName.trim());
+        return (
+          (!repeatCount.trim() || hasValidRepeatCount) &&
+          Boolean(expenseName.trim())
+        );
       }
       return true;
     }
 
     if (!incomeType) return false;
     if (incomeType === 'other' && !customIncomeType.trim()) return false;
-    if (!isEdit && repeat === 'monthly') return hasValidRepeatCount;
+    if (!isEdit && repeat === 'monthly') {
+      return !repeatCount.trim() || hasValidRepeatCount;
+    }
 
     return true;
   }, [
@@ -177,6 +182,7 @@ const TransactionFormScreen = () => {
     customIncomeType,
     isEdit,
     repeat,
+    repeatCount,
     hasValidRepeatCount,
     expenseName,
   ]);
@@ -326,7 +332,14 @@ const TransactionFormScreen = () => {
             />
 
             {!isEdit ? (
-              <TransactionTypeToggle value={kind} onChange={setKind} />
+              <TransactionTypeToggle
+                value={kind}
+                onChange={(nextKind) => {
+                  setKind(nextKind);
+                  setRepeat('oneTime');
+                  setRepeatCount('');
+                }}
+              />
             ) : null}
 
             {kind === 'income' ? (
@@ -400,7 +413,16 @@ const TransactionFormScreen = () => {
                     options={repeatLabels}
                     onSelect={(label) => {
                       const index = repeatLabels.indexOf(label);
-                      if (index >= 0) setRepeat(REPEAT_OPTIONS[index]);
+                      if (index >= 0) {
+                        const nextRepeat = REPEAT_OPTIONS[index];
+                        setRepeat(nextRepeat);
+                        if (
+                          nextRepeat === 'monthly' &&
+                          !repeatCount.trim()
+                        ) {
+                          setRepeatCount('1');
+                        }
+                      }
                     }}
                     icon={fieldIcon(RepeatIcon)}
                     open={activePicker === 'repeat'}
@@ -410,7 +432,6 @@ const TransactionFormScreen = () => {
                 {!isEdit && repeat === 'monthly' ? (
                   <FormField
                     label={t('transaction.repeatCount')}
-                    required
                     helper={t('transaction.repeatCountHelper')}
                   >
                     <Input
@@ -478,7 +499,16 @@ const TransactionFormScreen = () => {
                       options={repeatLabels}
                       onSelect={(label) => {
                         const index = repeatLabels.indexOf(label);
-                        if (index >= 0) setRepeat(REPEAT_OPTIONS[index]);
+                        if (index >= 0) {
+                          const nextRepeat = REPEAT_OPTIONS[index];
+                          setRepeat(nextRepeat);
+                          if (
+                            nextRepeat === 'monthly' &&
+                            !repeatCount.trim()
+                          ) {
+                            setRepeatCount('1');
+                          }
+                        }
                       }}
                       icon={fieldIcon(RepeatIcon)}
                       open={activePicker === 'repeat'}
@@ -491,7 +521,6 @@ const TransactionFormScreen = () => {
                   <>
                     <FormField
                       label={t('transaction.repeatCount')}
-                      required
                       helper={t('transaction.repeatCountHelper')}
                     >
                       <Input

@@ -1,54 +1,68 @@
-# Daftar
+# Daftar 💰
 
-Daftar is a personal finance app built with Expo and React Native. It lets users
-track income and expenses, manage recurring transactions, review transaction
-history, and view statistics in English or Arabic.
+**Daftar** is a personal finance management mobile application that helps users track their income, daily expenses, and spending habits. It provides an organized way to monitor financial activity, manage recurring transactions, and gain insights into spending patterns.
 
-## Requirements
+Available in **Arabic and English**.
 
-- Node.js and npm versions supported by Expo SDK 54
-- An API server reachable from the device or emulator
-- iOS Simulator or Android Emulator for native development (optional)
+## ✨ Features
 
-## Setup
+- Track income and expenses.
+- Manage recurring transactions.
+- Organize transactions by categories and dates.
+- Monitor current balance and financial history.
+- View spending statistics and insights.
+- Google Sign-In authentication.
+- Profile management.
+- Arabic and English language support.
 
-1. Install dependencies:
+## 🛠️ Tech Stack
 
-   ```sh
-   npm ci
-   ```
+- **Framework:** React Native, Expo SDK 54
+- **Language:** TypeScript
+- **Navigation:** Expo Router, React Navigation
+- **Server State Management:** TanStack React Query
+- **HTTP Client:** Axios
+- **Authentication:** Google Sign-In, Expo Auth Session
+- **Secure Storage:** Expo Secure Store
+- **Local Storage:** AsyncStorage
+- **Internationalization:** i18next, react-i18next
+- **Animations:** React Native Reanimated
+- **UI:** React Native, React Native SVG, HugeIcons
 
-2. Create `.env.local` in the project root and configure the API URL:
+## 🚀 Getting Started
 
-   ```dotenv
-   EXPO_PUBLIC_API_URL=http://localhost:3000
-   ```
+### Installation
 
-   Use an API URL reachable from your device or emulator. For Google sign-in,
-   configure `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and, for Android,
-   `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID`.
+```bash
+git clone https://github.com/Aalaa-magdy/Daftar.git
 
-3. Start the Expo development server:
+cd Daftar
 
-   ```sh
-   npm start
-   ```
+npm install
+```
 
-## Useful commands
+### Environment Variables
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the Expo development server |
-| `npm run ios` | Build and run on the iOS simulator |
-| `npm run android` | Build and run on an Android emulator |
-| `npm run web` | Run the web version |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run the TypeScript type check |
+Create a `.env.local` file and configure the required API and Google authentication credentials.
 
-## Project layout
+```env
+EXPO_PUBLIC_API_URL=your_api_url
+EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=your_google_client_id
+EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID=your_android_client_id
+```
 
-- `app/` - Expo Router routes and navigation layouts
-- `components/` - Shared UI components
-- `features/` - Feature-specific screens, components, hooks, and data logic
-- `hooks/`, `lib/`, `theme/` - Shared hooks, utilities, and styling
-- `locals/` - English and Arabic translations
+### Run the Application
+
+```bash
+npm start
+```
+
+## 📱 Download
+
+Download Daftar from Google Play:
+
+[**Daftar – Manage Your Money**](https://play.google.com/store/apps/details?id=com.daftr)
+
+## 👩‍💻 Development
+
+Built with React Native, Expo, and TypeScript.
